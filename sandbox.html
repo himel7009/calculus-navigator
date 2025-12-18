@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Visual Sandbox - Explore calculus concepts through interactive graphs">
+    <title>Visual Sandbox | Calculus Navigator</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#0ea5e9',
+                        accent: '#f59e0b',
+                        dark: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Skip to Content (Accessibility) -->
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- Animated Background -->
+    <div class="bg-animated" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-container" role="navigation" aria-label="Main navigation">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 text-xl font-bold">
+                <span class="text-2xl">🧭</span>
+                <span class="text-gradient hide-mobile">Calculus Navigator</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-6">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="skill-tree.html" class="nav-link">Skill Tree</a>
+                <a href="practice.html" class="nav-link">Practice</a>
+                <a href="sandbox.html" class="nav-link active">Sandbox</a>
+                <a href="translator.html" class="nav-link">Translator</a>
+                <a href="memory-match.html" class="nav-link">Games</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="practice.html" class="btn btn-primary text-sm hide-mobile">
+                    🎯 Practice
+                </a>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="nav-toggle hide-desktop" onclick="toggleMobileNav()" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="index.html" class="nav-link">🏠 Home</a>
+        <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+        <a href="skill-tree.html" class="nav-link">🗺️ Skill Tree</a>
+        <a href="practice.html" class="nav-link">🎯 Practice</a>
+        <a href="sandbox.html" class="nav-link active">📈 Sandbox</a>
+        <a href="translator.html" class="nav-link">📖 Translator</a>
+        <a href="memory-match.html" class="nav-link">🎮 Games</a>
+    </div>
+
+    <script>
+        function toggleMobileNav() {
+            const nav = document.getElementById('mobile-nav');
+            const toggle = document.querySelector('.nav-toggle');
+            nav.classList.toggle('show');
+            toggle.classList.toggle('active');
+        }
+    </script>
+
+    <!-- Main Content -->
+    <main id="main-content" class="pt-24 pb-12" role="main">
+        <div class="sandbox-container">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-gradient mb-4">📊 Visual Sandbox</h1>
+                <p class="text-gray-400 max-w-xl mx-auto">
+                    Explore mathematical functions visually. Select a graph type and use the slider
+                    to see how input values affect the output.
+                </p>
+            </div>
+
+            <!-- Graph Card -->
+            <div class="graph-card glass-card">
+                <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
+                    <span>📈</span> Interactive Graph
+                </h2>
+
+                <!-- Graph Type Selector -->
+                <div class="controls-grid mb-6">
+                    <button class="control-btn active" data-graph="parabola">
+                        🎢 Parabola (x²)
+                    </button>
+                    <button class="control-btn" data-graph="cubic">
+                        📈 Cubic (x³)
+                    </button>
+                    <button class="control-btn" data-graph="sine">
+                        🌊 Sine Wave
+                    </button>
+                    <button class="control-btn" data-graph="exponential">
+                        🚀 Exponential
+                    </button>
+                </div>
+
+                <!-- Graph Canvas -->
+                <div class="graph-canvas">
+                    <canvas id="graphCanvas" height="300"></canvas>
+                </div>
+
+                <!-- Point Info -->
+                <div class="glass-card p-4 mb-6" id="point-info">
+                    <div class="flex items-center justify-center gap-8">
+                        <div class="text-center">
+                            <div class="text-sm text-gray-400">Input (x)</div>
+                            <div class="text-2xl font-bold text-primary" id="x-value">0.00</div>
+                        </div>
+                        <div class="text-3xl text-gray-600">→</div>
+                        <div class="text-center">
+                            <div class="text-sm text-gray-400">Output (y)</div>
+                            <div class="text-2xl font-bold text-accent" id="y-value">0.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- X Value Slider -->
+                <div class="slider-container">
+                    <div class="slider-label">
+                        <span>Adjust X Value</span>
+                        <span class="text-primary font-mono" id="slider-value">x = 0</span>
+                    </div>
+                    <input type="range" class="slider" id="x-slider" min="-5" max="5" step="0.1" value="0">
+                    <div class="flex justify-between text-sm text-gray-500 mt-2">
+                        <span>-5</span>
+                        <span>0</span>
+                        <span>5</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Concept Explanation Cards -->
+            <div class="grid md:grid-cols-2 gap-6 mt-8">
+                <!-- Function Info -->
+                <div class="glass-card p-6" id="function-info">
+                    <h3 class="font-bold mb-3 flex items-center gap-2">
+                        <span>📝</span> Current Function
+                    </h3>
+                    <div class="bg-dark-lighter p-4 rounded-lg font-mono text-lg text-center mb-4"
+                        id="function-formula">
+                        f(x) = x²
+                    </div>
+                    <p class="text-gray-400 text-sm" id="function-description">
+                        A parabola opens upward. The output grows quadratically as x moves away from zero.
+                        This shape appears in projectile motion and optimization problems.
+                    </p>
+                </div>
+
+                <!-- Calculus Connection -->
+                <div class="glass-card p-6" id="calculus-info">
+                    <h3 class="font-bold mb-3 flex items-center gap-2">
+                        <span>🧮</span> Calculus Connection
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-3 bg-primary/10 rounded-lg">
+                            <span class="text-xl">📐</span>
+                            <div>
+                                <div class="text-sm text-gray-400">Derivative</div>
+                                <div class="font-mono" id="derivative-formula">f'(x) = 2x</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-secondary/10 rounded-lg">
+                            <span class="text-xl">∫</span>
+                            <div>
+                                <div class="text-sm text-gray-400">Integral</div>
+                                <div class="font-mono" id="integral-formula">∫f(x)dx = x³/3 + C</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 text-sm" id="calculus-explanation">
+                            The derivative tells us the slope at any point. At x = 0, the slope is 0 (minimum point).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Derivative Visualization Toggle -->
+            <div class="glass-card p-6 mt-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold flex items-center gap-2">
+                        <span>📉</span> Show Tangent Line (Derivative Visualization)
+                    </h3>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="show-tangent" class="sr-only peer">
+                        <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer 
+                                    peer-checked:after:translate-x-full peer-checked:after:border-white 
+                                    after:content-[''] after:absolute after:top-[2px] after:left-[2px] 
+                                    after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all 
+                                    peer-checked:bg-primary"></div>
+                    </label>
+                </div>
+                <p class="text-gray-400 text-sm">
+                    Enable to see the tangent line at your selected x value. The slope of this line is the derivative!
+                </p>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="flex justify-center gap-4 mt-8">
+                <a href="skill-tree.html" class="btn btn-secondary">
+                    🗺️ View Skill Tree
+                </a>
+                <a href="practice.html" class="btn btn-primary">
+                    🎯 Practice Problems
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firebase-db.js"></script>
+
+    <!-- Core App JS -->
+    <script src="js/app.js"></script>
+    <script src="js/sandbox.js"></script>
+</body>
+
+</html>

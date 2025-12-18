@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Navigate your calculus journey with the Skill Tree">
+    <title>Skill Tree | Calculus Navigator</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#0ea5e9',
+                        accent: '#f59e0b',
+                        dark: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        /* Skill Tree - Horizontal Wide Layout */
+        .skill-tree-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            padding: 1rem;
+        }
+
+        .skill-card {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateX(5px);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            border-radius: 3px 0 0 3px;
+        }
+
+        .skill-card.completed::before {
+            background: linear-gradient(to bottom, #10b981, #22d3ee);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .skill-card.active::before {
+            background: linear-gradient(to bottom, #f59e0b, #f97316);
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+            animation: glowPulse 2s infinite;
+        }
+
+        .skill-card.locked::before {
+            background: #4b5563;
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            padding-left: 2rem;
+        }
+
+        .skill-icon-wrapper {
+            width: 72px;
+            height: 72px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+
+        .skill-card.locked .skill-icon-wrapper {
+            filter: grayscale(1);
+            opacity: 0.5;
+        }
+
+        .skill-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .skill-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .skill-desc {
+            color: #94a3b8;
+            font-size: 0.875rem;
+        }
+
+        .skill-progress-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-left: auto;
+            padding-right: 1.5rem;
+        }
+
+        .skill-percentage {
+            font-size: 2rem;
+            font-weight: 800;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        .skill-status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .skill-status-badge.completed {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+        }
+
+        .skill-status-badge.active {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fcd34d;
+        }
+
+        .skill-status-badge.locked {
+            background: rgba(75, 85, 99, 0.2);
+            color: #9ca3af;
+        }
+
+        .skill-lessons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            padding: 1rem 1.5rem 1.5rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .lesson-chip {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .lesson-chip:hover:not(.locked) {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .lesson-chip.completed {
+            color: #6ee7b7;
+        }
+
+        .lesson-chip.locked {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .lesson-duration {
+            margin-left: auto;
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+
+        .skill-action {
+            padding: 1rem 1.5rem 1.5rem 2rem;
+        }
+
+        .connector-line {
+            display: flex;
+            justify-content: center;
+            padding: 0.5rem 0;
+        }
+
+        .connector-arrow {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b5563;
+            font-size: 1.5rem;
+        }
+
+        .connector-arrow.active {
+            color: #f59e0b;
+        }
+
+        .connector-arrow.completed {
+            color: #10b981;
+        }
+
+        @media (min-width: 768px) {
+            .skill-header {
+                flex-direction: row;
+            }
+
+            .skill-progress-section {
+                flex-direction: row;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .skill-header {
+                flex-wrap: wrap;
+            }
+
+            .skill-progress-section {
+                width: 100%;
+                margin-left: 0;
+                margin-top: 1rem;
+                padding-right: 0;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Skip to Content (Accessibility) -->
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- Animated Background -->
+    <div class="bg-animated" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-container" role="navigation" aria-label="Main navigation">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 text-xl font-bold">
+                <span class="text-2xl">🧭</span>
+                <span class="text-gradient hide-mobile">Calculus Navigator</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-6">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="skill-tree.html" class="nav-link active">Skill Tree</a>
+                <a href="practice.html" class="nav-link">Practice</a>
+                <a href="sandbox.html" class="nav-link">Sandbox</a>
+                <a href="translator.html" class="nav-link">Translator</a>
+                <a href="memory-match.html" class="nav-link">Games</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="practice.html" class="btn btn-primary text-sm hide-mobile">
+                    🎯 Practice Now
+                </a>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="nav-toggle hide-desktop" onclick="toggleMobileNav()" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="index.html" class="nav-link">🏠 Home</a>
+        <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+        <a href="skill-tree.html" class="nav-link active">🗺️ Skill Tree</a>
+        <a href="practice.html" class="nav-link">🎯 Practice</a>
+        <a href="sandbox.html" class="nav-link">📈 Sandbox</a>
+        <a href="translator.html" class="nav-link">📖 Translator</a>
+        <a href="memory-match.html" class="nav-link">🎮 Games</a>
+    </div>
+
+    <script>
+        function toggleMobileNav() {
+            const nav = document.getElementById('mobile-nav');
+            const toggle = document.querySelector('.nav-toggle');
+            nav.classList.toggle('show');
+            toggle.classList.toggle('active');
+        }
+    </script>
+
+    <!-- Main Content -->
+    <main id="main-content" class="pt-24 pb-12" role="main">
+        <div class="max-w-5xl mx-auto px-4">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-gradient mb-4">Skill Tree</h1>
+                <p class="text-gray-400 max-w-xl mx-auto">
+                    Your roadmap to calculus mastery. Complete each topic to unlock the next level.
+                </p>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex justify-center gap-6 mb-8">
+                <div class="flex items-center gap-2">
+                    <div class="w-4 h-4 rounded-full bg-emerald-500"></div>
+                    <span class="text-sm text-gray-400">Completed</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-4 h-4 rounded-full bg-amber-500 animate-pulse"></div>
+                    <span class="text-sm text-gray-400">Active</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-4 h-4 rounded-full bg-gray-600"></div>
+                    <span class="text-sm text-gray-400">Locked</span>
+                </div>
+            </div>
+
+            <!-- Skill Tree -->
+            <div class="skill-tree-container" id="skill-tree">
+                <!-- Nodes will be rendered by JavaScript -->
+            </div>
+
+            <!-- Progress Summary -->
+            <div class="glass-card p-6 mt-8 max-w-md mx-auto text-center">
+                <h3 class="font-bold mb-2">Your Progress</h3>
+                <div class="flex justify-center gap-8">
+                    <div>
+                        <div class="text-2xl font-bold text-primary" id="topics-completed">0</div>
+                        <div class="text-sm text-gray-400">Topics Completed</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-accent" id="lessons-completed">0</div>
+                        <div class="text-sm text-gray-400">Lessons Done</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firebase-db.js"></script>
+
+    <!-- Core App JS -->
+    <script src="js/app.js"></script>
+    <script src="js/skill-tree.js"></script>
+</body>
+
+</html>

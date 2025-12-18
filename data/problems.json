@@ -1,0 +1,682 @@
+{
+    "problems": [
+        {
+            "id": "lim_001",
+            "topic": "limits",
+            "difficulty": "easy",
+            "title": "Basic Limit Evaluation",
+            "question": "Find the limit as x approaches 2:",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "lim(x→2) (x² - 4)/(x - 2)",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "= lim(x→2) (x + 2)(x - 2)/(x - 2)",
+                    "isError": false
+                },
+                {
+                    "step": 3,
+                    "content": "= lim(x→2) (x + 2)",
+                    "isError": false
+                },
+                {
+                    "step": 4,
+                    "content": "= 2 + 2 = 5",
+                    "isError": true
+                }
+            ],
+            "errorStepIndex": 4,
+            "explanation": "Arithmetic error! 2 + 2 = 4, not 5. The correct answer is 4."
+        },
+        {
+            "id": "lim_002",
+            "topic": "limits",
+            "difficulty": "easy",
+            "title": "Direct Substitution",
+            "question": "Evaluate the limit:",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "lim(x→3) (x² + 1)",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "= 3² + 1",
+                    "isError": false
+                },
+                {
+                    "step": 3,
+                    "content": "= 6 + 1 = 7",
+                    "isError": true
+                }
+            ],
+            "errorStepIndex": 3,
+            "explanation": "3² = 9, not 6. The correct answer is 9 + 1 = 10."
+        },
+        {
+            "id": "lim_003",
+            "topic": "limits",
+            "difficulty": "medium",
+            "title": "Limit with Factoring",
+            "question": "Find the limit:",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "lim(x→1) (x² - 1)/(x - 1)",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "= lim(x→1) (x - 1)(x - 1)/(x - 1)",
+                    "isError": true
+                },
+                {
+                    "step": 3,
+                    "content": "= lim(x→1) (x - 1)",
+                    "isError": false
+                },
+                {
+                    "step": 4,
+                    "content": "= 0",
+                    "isError": false
+                }
+            ],
+            "errorStepIndex": 2,
+            "explanation": "x² - 1 factors as (x + 1)(x - 1), not (x - 1)(x - 1). The difference of squares formula is a² - b² = (a+b)(a-b)."
+        },
+        {
+            "id": "lim_004",
+            "topic": "limits",
+            "difficulty": "easy",
+            "title": "Limit at Infinity",
+            "question": "Evaluate: lim(x→∞) 3/x",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "lim(x→∞) 3/x",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "As x gets larger, 3/x gets larger",
+                    "isError": true
+                },
+                {
+                    "step": 3,
+                    "content": "Therefore, the limit = ∞",
+                    "isError": false
+                }
+            ],
+            "errorStepIndex": 2,
+            "explanation": "As x → ∞, 3/x approaches 0, not infinity. Dividing by increasingly large numbers gives smaller results. The correct answer is 0."
+        },
+        {
+            "id": "lim_005",
+            "topic": "limits",
+            "difficulty": "medium",
+            "title": "Squeeze Theorem Setup",
+            "question": "Evaluate: lim(x→0) x²·sin(1/x)",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "We know -1 ≤ sin(1/x) ≤ 1",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "Multiply by x²: -x² ≤ x²·sin(1/x) ≤ x²",
+                    "isError": false
+                },
+                {
+                    "step": 3,
+                    "content": "Since lim(x→0) x² = 0 and lim(x→0) -x² = 0",
+                    "isError": false
+                },
+                {
+                    "step": 4,
+                    "content": "By squeeze theorem, lim = 1",
+                    "isError": true
+                }
+            ],
+            "errorStepIndex": 4,
+            "explanation": "The squeeze theorem says if both bounds approach 0, then the middle function also approaches 0, not 1. The correct answer is 0."
+        },
+        {
+            "id": "lim_006",
+            "topic": "limits",
+            "difficulty": "hard",
+            "title": "L'Hôpital's Rule",
+            "question": "Evaluate: lim(x→0) sin(x)/x",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "lim(x→0) sin(x)/x gives 0/0 form",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "Apply L'Hôpital's Rule: = lim(x→0) cos(x)/1",
+                    "isError": false
+                },
+                {
+                    "step": 3,
+                    "content": "= cos(0)",
+                    "isError": false
+                },
+                {
+                    "step": 4,
+                    "content": "= 0",
+                    "isError": true
+                }
+            ],
+            "errorStepIndex": 4,
+            "explanation": "cos(0) = 1, not 0. Remember: cos(0) = 1, sin(0) = 0. The famous limit sin(x)/x → 1."
+        },
+        {
+            "id": "lim_007",
+            "topic": "limits",
+            "difficulty": "medium",
+            "title": "One-Sided Limits",
+            "question": "Find: lim(x→0⁺) 1/x",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "lim(x→0⁺) 1/x",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "As x approaches 0 from the right, x is small and positive",
+                    "isError": false
+                },
+                {
+                    "step": 3,
+                    "content": "1 divided by small positive = large positive",
+                    "isError": false
+                },
+                {
+                    "step": 4,
+                    "content": "Therefore lim(x→0⁺) 1/x = 0",
+                    "isError": true
+                }
+            ],
+            "errorStepIndex": 4,
+            "explanation": "When dividing 1 by smaller and smaller positive numbers, the result grows without bound. The limit is +∞, not 0."
+        },
+        {
+            "id": "der_001",
+            "topic": "derivatives",
+            "difficulty": "easy",
+            "title": "Power Rule Application",
+            "question": "Find the derivative of f(x) = x³:",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "f(x) = x³",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "f'(x) = 3x²",
+                    "isError": false
+                },
+                {
+                    "step": 3,
+                    "content": "Wait, let me recalculate...",
+                    "isError": false
+                },
+                {
+                    "step": 4,
+                    "content": "f'(x) = 3x³",
+                    "isError": true
+                }
+            ],
+            "errorStepIndex": 4,
+            "explanation": "Step 2 was correct! Using the power rule: d/dx(xⁿ) = nxⁿ⁻¹. So d/dx(x³) = 3x². The student changed the correct answer to an incorrect one."
+        },
+        {
+            "id": "der_002",
+            "topic": "derivatives",
+            "difficulty": "medium",
+            "title": "Chain Rule Error",
+            "question": "Find the derivative of f(x) = (2x + 1)³:",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "f(x) = (2x + 1)³",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "Using chain rule: f'(x) = 3(2x + 1)²",
+                    "isError": true
+                },
+                {
+                    "step": 3,
+                    "content": "= 3(4x² + 4x + 1)",
+                    "isError": false
+                },
+                {
+                    "step": 4,
+                    "content": "= 12x² + 12x + 3",
+                    "isError": false
+                }
+            ],
+            "errorStepIndex": 2,
+            "explanation": "The chain rule requires multiplying by the derivative of the inner function. f'(x) = 3(2x + 1)² × 2 = 6(2x + 1)². The student forgot to multiply by 2."
+        },
+        {
+            "id": "der_003",
+            "topic": "derivatives",
+            "difficulty": "medium",
+            "title": "Product Rule",
+            "question": "Find the derivative of f(x) = x² · sin(x):",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "f(x) = x² · sin(x)",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "Using product rule: (uv)' = u'v + uv'",
+                    "isError": false
+                },
+                {
+                    "step": 3,
+                    "content": "u = x², u' = 2x, v = sin(x), v' = -cos(x)",
+                    "isError": true
+                },
+                {
+                    "step": 4,
+                    "content": "f'(x) = 2x·sin(x) + x²·(-cos(x))",
+                    "isError": false
+                }
+            ],
+            "errorStepIndex": 3,
+            "explanation": "The derivative of sin(x) is cos(x), not -cos(x). The derivative of cos(x) is -sin(x)."
+        },
+        {
+            "id": "der_004",
+            "topic": "derivatives",
+            "difficulty": "easy",
+            "title": "Constant Rule",
+            "question": "Find the derivative of f(x) = 5:",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "f(x) = 5",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "The derivative of a constant is the constant",
+                    "isError": true
+                },
+                {
+                    "step": 3,
+                    "content": "f'(x) = 5",
+                    "isError": false
+                }
+            ],
+            "errorStepIndex": 2,
+            "explanation": "The derivative of a constant is 0, not the constant itself. Constants don't change, so their rate of change is zero."
+        },
+        {
+            "id": "der_005",
+            "topic": "derivatives",
+            "difficulty": "easy",
+            "title": "Sum Rule",
+            "question": "Find d/dx(x² + 3x):",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "d/dx(x² + 3x)",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "= d/dx(x²) + d/dx(3x)",
+                    "isError": false
+                },
+                {
+                    "step": 3,
+                    "content": "= 2x + 3x",
+                    "isError": true
+                },
+                {
+                    "step": 4,
+                    "content": "= 5x",
+                    "isError": false
+                }
+            ],
+            "errorStepIndex": 3,
+            "explanation": "d/dx(3x) = 3, not 3x. The derivative of 3x is just 3 (the coefficient). Correct answer: 2x + 3."
+        },
+        {
+            "id": "der_006",
+            "topic": "derivatives",
+            "difficulty": "medium",
+            "title": "Quotient Rule",
+            "question": "Find d/dx(x/(x+1)):",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "d/dx(x/(x+1))",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "Using quotient rule: (u/v)' = (u'v - uv')/v²",
+                    "isError": false
+                },
+                {
+                    "step": 3,
+                    "content": "u = x, u' = 1, v = x+1, v' = 1",
+                    "isError": false
+                },
+                {
+                    "step": 4,
+                    "content": "= (1·(x+1) - x·1)/(x+1)",
+                    "isError": true
+                },
+                {
+                    "step": 5,
+                    "content": "= (x + 1 - x)/(x+1) = 1/(x+1)",
+                    "isError": false
+                }
+            ],
+            "errorStepIndex": 4,
+            "explanation": "The denominator should be v² = (x+1)², not (x+1). Correct: 1/(x+1)²."
+        },
+        {
+            "id": "der_007",
+            "topic": "derivatives",
+            "difficulty": "hard",
+            "title": "Exponential Derivative",
+            "question": "Find d/dx(eˣ):",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "d/dx(eˣ)",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "Using power rule: d/dx(xⁿ) = nxⁿ⁻¹",
+                    "isError": true
+                },
+                {
+                    "step": 3,
+                    "content": "= x·eˣ⁻¹",
+                    "isError": false
+                }
+            ],
+            "errorStepIndex": 2,
+            "explanation": "eˣ is NOT a power of x! It's an exponential function. The derivative of eˣ is simply eˣ. This is a special property of e."
+        },
+        {
+            "id": "der_008",
+            "topic": "derivatives",
+            "difficulty": "medium",
+            "title": "Natural Log Derivative",
+            "question": "Find d/dx(ln(x)):",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "d/dx(ln(x))",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "The derivative of ln(x) is x",
+                    "isError": true
+                },
+                {
+                    "step": 3,
+                    "content": "= x",
+                    "isError": false
+                }
+            ],
+            "errorStepIndex": 2,
+            "explanation": "The derivative of ln(x) is 1/x, not x. Don't confuse this with the integral of 1/x, which is ln|x| + C."
+        },
+        {
+            "id": "int_001",
+            "topic": "integrals",
+            "difficulty": "easy",
+            "title": "Basic Integration",
+            "question": "Find ∫x² dx:",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "∫x² dx",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "= x³/3 + C",
+                    "isError": false
+                },
+                {
+                    "step": 3,
+                    "content": "Let me verify: d/dx(x³/3) = x²",
+                    "isError": false
+                },
+                {
+                    "step": 4,
+                    "content": "So the answer is x³/3 (no constant needed)",
+                    "isError": true
+                }
+            ],
+            "errorStepIndex": 4,
+            "explanation": "Indefinite integrals ALWAYS need the constant of integration (+C). The answer should be x³/3 + C."
+        },
+        {
+            "id": "int_002",
+            "topic": "integrals",
+            "difficulty": "medium",
+            "title": "Definite Integral",
+            "question": "Evaluate ∫₀² x dx:",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "∫₀² x dx",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "= [x²/2]₀²",
+                    "isError": false
+                },
+                {
+                    "step": 3,
+                    "content": "= (2²/2) - (0²/2)",
+                    "isError": false
+                },
+                {
+                    "step": 4,
+                    "content": "= (4/2) - 0 = 4",
+                    "isError": true
+                }
+            ],
+            "errorStepIndex": 4,
+            "explanation": "4/2 = 2, not 4. The correct answer is 2."
+        },
+        {
+            "id": "int_003",
+            "topic": "integrals",
+            "difficulty": "easy",
+            "title": "Constant Multiple Rule",
+            "question": "Find ∫5x dx:",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "∫5x dx",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "= 5∫x dx",
+                    "isError": false
+                },
+                {
+                    "step": 3,
+                    "content": "= 5 · x + C",
+                    "isError": true
+                }
+            ],
+            "errorStepIndex": 3,
+            "explanation": "∫x dx = x²/2, not x. The correct answer is 5 · x²/2 + C = 5x²/2 + C."
+        },
+        {
+            "id": "int_004",
+            "topic": "integrals",
+            "difficulty": "medium",
+            "title": "Trig Integration",
+            "question": "Find ∫cos(x) dx:",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "∫cos(x) dx",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "The integral of cos(x) is -sin(x)",
+                    "isError": true
+                },
+                {
+                    "step": 3,
+                    "content": "= -sin(x) + C",
+                    "isError": false
+                }
+            ],
+            "errorStepIndex": 2,
+            "explanation": "The integral of cos(x) is sin(x), not -sin(x). Remember: d/dx(sin(x)) = cos(x), so ∫cos(x)dx = sin(x) + C."
+        },
+        {
+            "id": "int_005",
+            "topic": "integrals",
+            "difficulty": "medium",
+            "title": "Exponential Integration",
+            "question": "Find ∫eˣ dx:",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "∫eˣ dx",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "The integral of eˣ is eˣ",
+                    "isError": false
+                },
+                {
+                    "step": 3,
+                    "content": "= eˣ",
+                    "isError": true
+                }
+            ],
+            "errorStepIndex": 3,
+            "explanation": "Don't forget the constant! The correct answer is eˣ + C."
+        },
+        {
+            "id": "int_006",
+            "topic": "integrals",
+            "difficulty": "hard",
+            "title": "Substitution Method",
+            "question": "Evaluate ∫2x·cos(x²) dx:",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "Let u = x², then du = 2x dx",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "∫2x·cos(x²) dx = ∫cos(u) du",
+                    "isError": false
+                },
+                {
+                    "step": 3,
+                    "content": "= -sin(u) + C",
+                    "isError": true
+                },
+                {
+                    "step": 4,
+                    "content": "= -sin(x²) + C",
+                    "isError": false
+                }
+            ],
+            "errorStepIndex": 3,
+            "explanation": "∫cos(u) du = sin(u), not -sin(u). The correct answer is sin(x²) + C."
+        },
+        {
+            "id": "int_007",
+            "topic": "integrals",
+            "difficulty": "hard",
+            "title": "Definite Integral Area",
+            "question": "Find the area under y = x from x = 0 to x = 3:",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "Area = ∫₀³ x dx",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "= [x²/2]₀³",
+                    "isError": false
+                },
+                {
+                    "step": 3,
+                    "content": "= 3²/2 - 0²/2",
+                    "isError": false
+                },
+                {
+                    "step": 4,
+                    "content": "= 9/2 - 0 = 9/2",
+                    "isError": false
+                },
+                {
+                    "step": 5,
+                    "content": "= 4",
+                    "isError": true
+                }
+            ],
+            "errorStepIndex": 5,
+            "explanation": "9/2 = 4.5, not 4. Always double-check your fraction to decimal conversions!"
+        },
+        {
+            "id": "int_008",
+            "topic": "integrals",
+            "difficulty": "medium",
+            "title": "Power Rule for Integration",
+            "question": "Find ∫x⁻¹ dx:",
+            "steps": [
+                {
+                    "step": 1,
+                    "content": "∫x⁻¹ dx = ∫(1/x) dx",
+                    "isError": false
+                },
+                {
+                    "step": 2,
+                    "content": "Using power rule: ∫xⁿ dx = xⁿ⁺¹/(n+1)",
+                    "isError": false
+                },
+                {
+                    "step": 3,
+                    "content": "= x⁰/0 + C",
+                    "isError": true
+                }
+            ],
+            "errorStepIndex": 3,
+            "explanation": "The power rule doesn't work when n = -1 (division by zero!). The special case ∫(1/x)dx = ln|x| + C."
+        }
+    ]
+}

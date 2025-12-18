@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Equation Translator - Learn calculus notation interactively">
+    <title>Equation Translator | Calculus Navigator</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#0ea5e9',
+                        accent: '#f59e0b',
+                        dark: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <style>
+        /* Equation Translator Styles */
+        .equation-container {
+            font-family: 'Fira Code', monospace;
+            font-size: 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            padding: 3rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+        }
+
+        .equation-part {
+            position: relative;
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .equation-part:hover {
+            background: rgba(99, 102, 241, 0.2);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+            transform: scale(1.1);
+        }
+
+        .equation-part.active {
+            background: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.6);
+        }
+
+        /* Integral symbol special styling */
+        .integral-symbol {
+            font-size: 5rem;
+            color: #a78bfa;
+        }
+
+        .integral-symbol:hover {
+            color: #c4b5fd;
+        }
+
+        /* Bounds styling */
+        .integral-bounds {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 1.5rem;
+            margin-left: -0.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .bound-upper {
+            color: #34d399;
+        }
+
+        .bound-lower {
+            color: #fb923c;
+        }
+
+        /* Function styling */
+        .function-part {
+            color: #60a5fa;
+        }
+
+        /* dx styling */
+        .dx-part {
+            color: #f472b6;
+            font-style: italic;
+        }
+
+        /* Explanation Box */
+        .explanation-box {
+            min-height: 180px;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 1rem;
+            transition: all 0.4s ease;
+        }
+
+        .explanation-box.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+        }
+
+        .explanation-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .explanation-symbol {
+            font-family: 'Fira Code', monospace;
+            padding: 0.25rem 0.75rem;
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 0.5rem;
+        }
+
+        .explanation-text {
+            color: #94a3b8;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        .explanation-example {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 0.5rem;
+            font-family: 'Fira Code', monospace;
+            color: #6ee7b7;
+        }
+
+        /* Instruction hint */
+        .hover-hint {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: #64748b;
+            animation: pulse-hint 2s infinite;
+        }
+
+        @keyframes pulse-hint {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .equation-container {
+                font-size: 2.5rem;
+                padding: 2rem 1rem;
+            }
+
+            .integral-symbol {
+                font-size: 3.5rem;
+            }
+
+            .integral-bounds {
+                font-size: 1rem;
+            }
+
+            .explanation-box {
+                min-height: 150px;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Skip to Content (Accessibility) -->
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- Animated Background -->
+    <div class="bg-animated" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-container" role="navigation" aria-label="Main navigation">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 text-xl font-bold">
+                <span class="text-2xl">🧭</span>
+                <span class="text-gradient hide-mobile">Calculus Navigator</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-6">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="skill-tree.html" class="nav-link">Skill Tree</a>
+                <a href="practice.html" class="nav-link">Practice</a>
+                <a href="sandbox.html" class="nav-link">Sandbox</a>
+                <a href="translator.html" class="nav-link active">Translator</a>
+                <a href="memory-match.html" class="nav-link">Games</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="practice.html" class="btn btn-primary text-sm hide-mobile">
+                    🎯 Practice
+                </a>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="nav-toggle hide-desktop" onclick="toggleMobileNav()" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="index.html" class="nav-link">🏠 Home</a>
+        <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+        <a href="skill-tree.html" class="nav-link">🗺️ Skill Tree</a>
+        <a href="practice.html" class="nav-link">🎯 Practice</a>
+        <a href="sandbox.html" class="nav-link">📈 Sandbox</a>
+        <a href="translator.html" class="nav-link active">📖 Translator</a>
+        <a href="memory-match.html" class="nav-link">🎮 Games</a>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="pt-24 pb-12" role="main">
+        <div class="max-w-4xl mx-auto px-4">
+            <!-- Header -->
+            <div class="text-center mb-10">
+                <h1 class="text-4xl font-bold text-gradient mb-4">📖 Equation Translator</h1>
+                <p class="text-gray-400 max-w-xl mx-auto">
+                    Hover over any part of the equation to learn what each symbol means in plain English.
+                </p>
+            </div>
+
+            <!-- Hover Hint -->
+            <div class="hover-hint mb-6">
+                <span class="text-2xl">👆</span>
+                <span>Hover over the symbols below</span>
+            </div>
+
+            <!-- Equation Display -->
+            <div class="equation-container mb-8">
+                <!-- Integral Symbol -->
+                <span class="equation-part integral-symbol" data-symbol="integral">∫</span>
+
+                <!-- Bounds -->
+                <span class="integral-bounds">
+                    <span class="equation-part bound-upper" data-symbol="upper-bound">b</span>
+                    <span class="equation-part bound-lower" data-symbol="lower-bound">a</span>
+                </span>
+
+                <!-- Function -->
+                <span class="equation-part function-part" data-symbol="function">f(x)</span>
+
+                <!-- dx -->
+                <span class="equation-part dx-part" data-symbol="dx">dx</span>
+            </div>
+
+            <!-- Explanation Box -->
+            <div class="explanation-box" id="explanation-box">
+                <div class="explanation-title" id="explanation-title">
+                    <span class="text-2xl">🔍</span>
+                    <span>Select a symbol</span>
+                </div>
+                <p class="explanation-text" id="explanation-text">
+                    Hover over any part of the definite integral equation above to see its meaning explained in plain
+                    English.
+                </p>
+                <div class="explanation-example hidden" id="explanation-example"></div>
+            </div>
+
+            <!-- Quick Reference Cards -->
+            <div class="grid md:grid-cols-2 gap-6 mt-10">
+                <div class="glass-card p-6">
+                    <h3 class="font-bold mb-3 flex items-center gap-2">
+                        <span>🧮</span> What is a Definite Integral?
+                    </h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        A definite integral calculates the <strong class="text-white">total area</strong> under a curve
+                        between two points. Think of it as adding up infinitely thin slices to find the whole.
+                    </p>
+                </div>
+                <div class="glass-card p-6">
+                    <h3 class="font-bold mb-3 flex items-center gap-2">
+                        <span>💡</span> Real-World Example
+                    </h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        If f(x) represents your car's speed over time, the definite integral from a to b
+                        tells you the <strong class="text-white">total distance traveled</strong> during that time
+                        period.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Back Button -->
+            <div class="text-center mt-10">
+                <a href="sandbox.html" class="btn btn-secondary">
+                    📈 Try Visual Sandbox
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firebase-db.js"></script>
+
+    <!-- Mobile Nav Script -->
+    <script>
+        function toggleMobileNav() {
+            const nav = document.getElementById('mobile-nav');
+            const toggle = document.querySelector('.nav-toggle');
+            nav.classList.toggle('show');
+            toggle.classList.toggle('active');
+        }
+    </script>
+
+    <!-- Equation Translator Logic -->
+    <script>
+        // Symbol explanations dictionary
+        const explanations = {
+            'integral': {
+                symbol: '∫',
+                title: 'The Integral Symbol',
+                text: 'This elongated "S" stands for "Sum". It tells us to add up all the infinitely small pieces together. The integral symbol was invented by Leibniz and comes from the Latin word "summa" (sum).',
+                example: 'Think of it like adding up the area of infinitely thin rectangles under a curve.'
+            },
+            'upper-bound': {
+                symbol: 'b',
+                title: 'Upper Bound (End Point)',
+                text: 'This is where we STOP calculating. It\'s the right-hand boundary of our area. We\'re finding the area from point "a" all the way up to point "b".',
+                example: 'If you\'re measuring distance traveled from 2pm to 5pm, "b" would be 5pm.'
+            },
+            'lower-bound': {
+                symbol: 'a',
+                title: 'Lower Bound (Start Point)',
+                text: 'This is where we START calculating. It\'s the left-hand boundary of our area. Everything begins at this point.',
+                example: 'If you\'re measuring distance traveled from 2pm to 5pm, "a" would be 2pm.'
+            },
+            'function': {
+                symbol: 'f(x)',
+                title: 'The Function',
+                text: 'This is the mathematical rule that defines the curve. For any input "x", f(x) gives us the height of the curve at that point. This height determines how much area each tiny slice contributes.',
+                example: 'If f(x) = x², then at x=3, the height is 9. The curve is a parabola.'
+            },
+            'dx': {
+                symbol: 'dx',
+                title: 'The Differential',
+                text: '"dx" represents an infinitely small change in x — the width of each tiny slice. It tells us we\'re integrating with respect to the variable x, cutting the area into vertical strips.',
+                example: 'Imagine slicing a loaf of bread into infinitely thin pieces. Each slice has width "dx".'
+            }
+        };
+
+        // DOM Elements
+        const explanationBox = document.getElementById('explanation-box');
+        const explanationTitle = document.getElementById('explanation-title');
+        const explanationText = document.getElementById('explanation-text');
+        const explanationExample = document.getElementById('explanation-example');
+
+        // Get all hoverable equation parts
+        const equationParts = document.querySelectorAll('.equation-part');
+
+        // Add event listeners
+        equationParts.forEach(part => {
+            part.addEventListener('mouseenter', () => {
+                const symbolKey = part.dataset.symbol;
+                const data = explanations[symbolKey];
+
+                if (data) {
+                    // Update explanation box
+                    explanationTitle.innerHTML = `
+                        <span class="explanation-symbol">${data.symbol}</span>
+                        <span>${data.title}</span>
+                    `;
+                    explanationText.textContent = data.text;
+
+                    // Show example
+                    explanationExample.textContent = `💡 ${data.example}`;
+                    explanationExample.classList.remove('hidden');
+
+                    // Add active states
+                    explanationBox.classList.add('active');
+                    part.classList.add('active');
+
+                    // Remove active from others
+                    equationParts.forEach(p => {
+                        if (p !== part) p.classList.remove('active');
+                    });
+                }
+            });
+
+            part.addEventListener('mouseleave', () => {
+                part.classList.remove('active');
+            });
+        });
+
+        // Reset on mouse leaving the equation container
+        document.querySelector('.equation-container').addEventListener('mouseleave', () => {
+            explanationBox.classList.remove('active');
+            explanationTitle.innerHTML = `
+                <span class="text-2xl">🔍</span>
+                <span>Select a symbol</span>
+            `;
+            explanationText.textContent = 'Hover over any part of the definite integral equation above to see its meaning explained in plain English.';
+            explanationExample.classList.add('hidden');
+        });
+    </script>
+</body>
+
+</html>

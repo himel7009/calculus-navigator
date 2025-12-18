@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your Command Center - Track your calculus learning progress">
+    <title>Command Center | Calculus Navigator</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#0ea5e9',
+                        accent: '#f59e0b',
+                        dark: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Skip to Content (Accessibility) -->
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- Animated Background -->
+    <div class="bg-animated" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-container" role="navigation" aria-label="Main navigation">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 text-xl font-bold">
+                <span class="text-2xl">🧭</span>
+                <span class="text-gradient hide-mobile">Calculus Navigator</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-6">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="skill-tree.html" class="nav-link">Skill Tree</a>
+                <a href="practice.html" class="nav-link">Practice</a>
+                <a href="sandbox.html" class="nav-link">Sandbox</a>
+                <a href="translator.html" class="nav-link">Translator</a>
+                <a href="memory-match.html" class="nav-link">Games</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <!-- User Menu -->
+                <div id="user-menu" class="flex items-center gap-2 sm:gap-3">
+                    <span class="text-sm text-gray-400 hidden sm:inline" id="nav-user-name">Navigator</span>
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center text-sm font-bold"
+                        id="nav-user-avatar">
+                        N
+                    </div>
+                    <button onclick="Auth.logout()"
+                        class="text-sm text-gray-400 hover:text-red-400 transition-colors flex items-center gap-1"
+                        title="Logout">
+                        🚪 <span class="hidden sm:inline">Logout</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="nav-toggle hide-desktop" onclick="toggleMobileNav()" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="index.html" class="nav-link">🏠 Home</a>
+        <a href="dashboard.html" class="nav-link active">📊 Dashboard</a>
+        <a href="skill-tree.html" class="nav-link">🗺️ Skill Tree</a>
+        <a href="practice.html" class="nav-link">🎯 Practice</a>
+        <a href="sandbox.html" class="nav-link">📈 Sandbox</a>
+        <a href="translator.html" class="nav-link">📖 Translator</a>
+        <a href="memory-match.html" class="nav-link">🎮 Games</a>
+    </div>
+
+    <script>
+        function toggleMobileNav() {
+            const nav = document.getElementById('mobile-nav');
+            const toggle = document.querySelector('.nav-toggle');
+            nav.classList.toggle('show');
+            toggle.classList.toggle('active');
+        }
+    </script>
+
+    <!-- Main Content -->
+    <main id="main-content" class="pt-24 pb-12" role="main">
+        <div class="dashboard-grid">
+            <!-- Welcome Card -->
+            <div class="welcome-card glass-card">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div>
+                        <p class="text-white/70 text-sm uppercase tracking-wider mb-1">Welcome back,</p>
+                        <h1 class="text-3xl font-bold" id="user-name">Navigator</h1>
+                        <p class="text-white/80 mt-2" id="welcome-message">Ready to continue your calculus adventure?
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full">
+                        <span class="text-2xl">🔥</span>
+                        <span class="font-bold" id="streak-count">0</span>
+                        <span class="text-sm text-white/70">day streak</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Radar Card -->
+            <div class="progress-card glass-card">
+                <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
+                    <span>📡</span> Progress Radar
+                </h2>
+                <div class="progress-circle">
+                    <svg width="150" height="150" viewBox="0 0 150 150">
+                        <defs>
+                            <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#6366f1" />
+                                <stop offset="100%" stop-color="#0ea5e9" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="progress-circle-bg" cx="75" cy="75" r="65" />
+                        <circle class="progress-circle-fill" cx="75" cy="75" r="65" id="progress-ring" />
+                    </svg>
+                    <div class="progress-value">
+                        <span id="progress-percent">0</span>%
+                    </div>
+                </div>
+                <p class="text-center text-gray-400 mt-4 text-sm">Overall Completion</p>
+            </div>
+
+            <!-- Current Mission Card -->
+            <div class="mission-card glass-card">
+                <h2 class="text-lg font-bold mb-4 flex items-center gap-2">
+                    <span>🎯</span> Current Mission
+                </h2>
+                <div class="bg-gradient-to-r from-primary/20 to-secondary/20 rounded-xl p-6 border border-primary/30">
+                    <div class="flex items-start gap-4">
+                        <div class="w-16 h-16 rounded-xl bg-gradient-to-r from-primary to-secondary flex items-center justify-center text-3xl"
+                            id="mission-icon">
+                            📚
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm text-gray-400 mb-1" id="mission-topic">LIMITS</p>
+                            <h3 class="text-xl font-bold mb-2" id="mission-title">Introduction to Limits</h3>
+                            <p class="text-gray-400 text-sm mb-4" id="mission-desc">
+                                Learn what limits are and why they're fundamental to calculus.
+                            </p>
+                            <a href="practice.html" class="btn btn-primary text-sm" id="mission-btn">
+                                🚀 Start Mission
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-3 gap-4 mt-6">
+                    <div class="text-center p-3 bg-white/5 rounded-lg">
+                        <div class="text-2xl font-bold text-primary" id="stat-lessons">0</div>
+                        <div class="text-xs text-gray-400">Lessons</div>
+                    </div>
+                    <div class="text-center p-3 bg-white/5 rounded-lg">
+                        <div class="text-2xl font-bold text-accent" id="stat-score">0</div>
+                        <div class="text-xs text-gray-400">Points</div>
+                    </div>
+                    <div class="text-center p-3 bg-white/5 rounded-lg">
+                        <div class="text-2xl font-bold text-emerald-400" id="stat-badges">0</div>
+                        <div class="text-xs text-gray-400">Badges</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badges Card -->
+            <div class="badges-card glass-card">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-lg font-bold flex items-center gap-2">
+                        <span>🏆</span> Your Badges
+                    </h2>
+                    <span class="text-sm text-gray-400" id="badges-count">0/8 earned</span>
+                </div>
+                <div class="badges-grid" id="badges-container">
+                    <!-- Badges will be rendered by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Topic Progress Cards -->
+            <div class="col-span-12 grid md:grid-cols-3 gap-6 mt-2">
+                <!-- Limits Progress -->
+                <div class="glass-card p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-gradient-to-r from-accent to-orange-500 flex items-center justify-center text-2xl">
+                            🎢
+                        </div>
+                        <div>
+                            <h3 class="font-bold">Limits</h3>
+                            <p class="text-sm text-gray-400" id="limits-status">Active</p>
+                        </div>
+                    </div>
+                    <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-accent to-orange-500 transition-all duration-500"
+                            id="limits-bar" style="width: 0%"></div>
+                    </div>
+                    <p class="text-right text-sm text-gray-400 mt-2"><span id="limits-percent">0</span>% complete</p>
+                </div>
+
+                <!-- Derivatives Progress -->
+                <div class="glass-card p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-gradient-to-r from-primary to-secondary flex items-center justify-center text-2xl">
+                            🚀
+                        </div>
+                        <div>
+                            <h3 class="font-bold">Derivatives</h3>
+                            <p class="text-sm text-gray-400" id="derivatives-status">Locked</p>
+                        </div>
+                    </div>
+                    <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-primary to-secondary transition-all duration-500"
+                            id="derivatives-bar" style="width: 0%"></div>
+                    </div>
+                    <p class="text-right text-sm text-gray-400 mt-2"><span id="derivatives-percent">0</span>% complete
+                    </p>
+                </div>
+
+                <!-- Integrals Progress -->
+                <div class="glass-card p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 flex items-center justify-center text-2xl">
+                            🧠
+                        </div>
+                        <div>
+                            <h3 class="font-bold">Integrals</h3>
+                            <p class="text-sm text-gray-400" id="integrals-status">Locked</p>
+                        </div>
+                    </div>
+                    <div class="h-2 bg-gray-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-emerald-500 to-cyan-500 transition-all duration-500"
+                            id="integrals-bar" style="width: 0%"></div>
+                    </div>
+                    <p class="text-right text-sm text-gray-400 mt-2"><span id="integrals-percent">0</span>% complete</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firebase-db.js"></script>
+
+    <!-- Core App JS -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/gemini-ai.js"></script>
+</body>
+
+</html>

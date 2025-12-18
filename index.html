@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Calculus Navigator - An adaptive learning platform that gamifies the calculus learning experience for high school students.">
+    <title>Calculus Navigator - Master Calculus Through Adventure</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#0ea5e9',
+                        accent: '#f59e0b',
+                        dark: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Skip to Content (Accessibility) -->
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- Animated Background -->
+    <div class="bg-animated" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-container" role="navigation" aria-label="Main navigation">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 text-xl font-bold">
+                <span class="text-2xl">🧭</span>
+                <span class="text-gradient hide-mobile">Calculus Navigator</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-6">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="skill-tree.html" class="nav-link">Skill Tree</a>
+                <a href="practice.html" class="nav-link">Practice</a>
+                <a href="sandbox.html" class="nav-link">Sandbox</a>
+                <a href="translator.html" class="nav-link">Translator</a>
+                <a href="memory-match.html" class="nav-link">Games</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div id="nav-auth-area" class="flex items-center gap-2 sm:gap-3">
+                    <a href="login.html" class="nav-link hidden sm:inline">Login</a>
+                    <a href="login.html" class="btn btn-primary text-sm">
+                        🚀 <span class="hidden sm:inline">Get Started</span><span class="sm:hidden">Start</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="nav-toggle hide-desktop" onclick="toggleMobileNav()" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="index.html" class="nav-link active">🏠 Home</a>
+        <a href="dashboard.html" class="nav-link">📊 Dashboard</a>
+        <a href="skill-tree.html" class="nav-link">🗺️ Skill Tree</a>
+        <a href="practice.html" class="nav-link">🎯 Practice</a>
+        <a href="sandbox.html" class="nav-link">📈 Sandbox</a>
+        <a href="translator.html" class="nav-link">📖 Translator</a>
+        <a href="memory-match.html" class="nav-link">🎮 Games</a>
+        <a href="login.html" class="nav-link">🔐 Login</a>
+    </div>
+
+    <script>
+        function toggleMobileNav() {
+            const nav = document.getElementById('mobile-nav');
+            const toggle = document.querySelector('.nav-toggle');
+            nav.classList.toggle('show');
+            toggle.classList.toggle('active');
+        }
+    </script>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="hero-title">Calculus Navigator</h1>
+        <p class="hero-subtitle">
+            Embark on an epic journey through the world of calculus.
+            Master limits, derivatives, and integrals through interactive challenges and visual exploration.
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center">
+            <a href="login.html" class="btn btn-primary">
+                🚀 Begin Your Journey
+            </a>
+            <a href="#why-calculus" class="btn btn-secondary">
+                📚 Why Calculus?
+            </a>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 animate-bounce">
+            <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3">
+                </path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Why Calculus Section -->
+    <section id="why-calculus" class="py-20 px-4">
+        <h2 class="section-title text-gradient">Why Learn Calculus?</h2>
+        <p class="section-subtitle">Calculus powers the technology and science that shapes our world</p>
+
+        <div class="features-grid">
+            <!-- Rocket Science Card -->
+            <div class="glass-card feature-card">
+                <div class="feature-icon">
+                    🚀
+                </div>
+                <h3 class="feature-title">Rocket Science</h3>
+                <p class="feature-desc">
+                    Derivatives help NASA calculate the exact velocity and acceleration needed to launch rockets into
+                    space.
+                    Every SpaceX landing uses calculus!
+                </p>
+                <div class="mt-4 text-sm text-primary font-semibold">
+                    → Learn Derivatives
+                </div>
+            </div>
+
+            <!-- Roller Coasters Card -->
+            <div class="glass-card feature-card">
+                <div class="feature-icon">
+                    🎢
+                </div>
+                <h3 class="feature-title">Roller Coasters</h3>
+                <p class="feature-desc">
+                    Limits help engineers design smooth curves that give you that perfect stomach-drop feeling
+                    without making the ride dangerous.
+                </p>
+                <div class="mt-4 text-sm text-accent font-semibold">
+                    → Learn Limits
+                </div>
+            </div>
+
+            <!-- Music Algorithms Card -->
+            <div class="glass-card feature-card">
+                <div class="feature-icon">
+                    🎵
+                </div>
+                <h3 class="feature-title">Music & AI</h3>
+                <p class="feature-desc">
+                    Spotify's recommendation algorithm uses integrals to analyze sound waves and patterns,
+                    finding songs you'll love.
+                </p>
+                <div class="mt-4 text-sm text-emerald-400 font-semibold">
+                    → Learn Integrals
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="py-20 px-4">
+        <h2 class="section-title text-gradient">How It Works</h2>
+        <p class="section-subtitle">Your path to calculus mastery</p>
+
+        <div class="max-w-4xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="glass-card p-6 text-center">
+                    <div
+                        class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center text-2xl font-bold">
+                        1
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Explore</h3>
+                    <p class="text-gray-400">
+                        Navigate the Skill Tree and unlock topics as you progress through your journey.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="glass-card p-6 text-center">
+                    <div
+                        class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-accent to-orange-500 flex items-center justify-center text-2xl font-bold">
+                        2
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Practice</h3>
+                    <p class="text-gray-400">
+                        Become an Error Detective! Find mistakes in solved problems to sharpen your skills.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="glass-card p-6 text-center">
+                    <div
+                        class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 flex items-center justify-center text-2xl font-bold">
+                        3
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Visualize</h3>
+                    <p class="text-gray-400">
+                        Use the Visual Sandbox to see calculus concepts come alive with interactive graphs.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4">
+        <div class="max-w-3xl mx-auto glass-card p-12 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Navigate?</h2>
+            <p class="text-gray-400 mb-8">
+                Join thousands of students who've conquered their fear of calculus. Your journey starts now!
+            </p>
+            <a href="login.html" class="btn btn-primary text-lg px-8 py-4">
+                🧭 Launch Your Adventure
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="text-xl">🧭</span>
+                <span class="font-bold">Calculus Navigator</span>
+            </div>
+            <p class="text-gray-500 text-sm">
+                Built with 💜 for students who dream big
+            </p>
+            <div class="flex gap-4 text-gray-400">
+                <a href="#" class="hover:text-white transition-colors">About</a>
+                <a href="#" class="hover:text-white transition-colors">Help</a>
+                <a href="#" class="hover:text-white transition-colors">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/firebase-db.js"></script>
+
+    <!-- Core App JS -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Update nav if user is logged in
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof Auth !== 'undefined' && Auth.isLoggedIn()) {
+                const authArea = document.getElementById('nav-auth-area');
+                if (authArea) {
+                    authArea.innerHTML = `
+                        <a href="dashboard.html" class="btn btn-primary text-sm">
+                            📊 Dashboard
+                        </a>
+                    `;
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
