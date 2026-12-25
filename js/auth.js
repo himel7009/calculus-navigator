@@ -99,16 +99,33 @@ const Auth = {
         }
     },
 
+    // Email a password reset link
+    async resetPassword(email) {
+        try {
+            await auth.sendPasswordResetEmail(email);
+            return { success: true };
+        } catch (error) {
+            // Do not reveal whether an address has an account
+            if (error.code === 'auth/user-not-found') return { success: true };
+            console.error('Password reset error:', error);
+            return { success: false, error: this.getErrorMessage(error.code) };
+        }
+    },
+
     // Convert error codes to user-friendly messages
     getErrorMessage(code) {
         const errors = {
             'auth/email-already-in-use': 'This email is already registered',
             'auth/invalid-email': 'Invalid email address',
-            'auth/operation-not-allowed': 'Email/password accounts are not enabled',
+            'auth/operation-not-allowed': 'This way of signing in is not enabled',
+            'auth/admin-restricted-operation': 'This way of signing in is not enabled',
             'auth/weak-password': 'Password should be at least 6 characters',
             'auth/user-disabled': 'This account has been disabled',
             'auth/user-not-found': 'No account found with this email',
             'auth/wrong-password': 'Incorrect password',
+            'auth/invalid-credential': 'Incorrect email or password',
+            'auth/invalid-login-credentials': 'Incorrect email or password',
+            'auth/missing-email': 'Enter your email address first',
             'auth/too-many-requests': 'Too many failed attempts. Please try again later',
             'auth/network-request-failed': 'Network error. Check your connection'
         };
@@ -247,6 +264,30 @@ function setupRegisterForm() {
     });
 }
 
+// "Forgot password?" link
+function setupPasswordReset() {
+    const link = document.getElementById('forgot-password');
+    if (!link) return;
+
+    link.addEventListener('click', async (e) => {
+        e.preventDefault();
+        document.querySelectorAll('.error-message, .success-message').forEach(el => el.classList.remove('show'));
+
+        const email = document.getElementById('login-email').value.trim();
+        if (!email) {
+            showMessage('login-error', 'Enter your email above, then click "Forgot password?" again');
+            return;
+        }
+
+        const result = await Auth.resetPassword(email);
+        if (result.success) {
+            showMessage('login-success', 'If that email has an account, a reset link is on its way');
+        } else {
+            showMessage('login-error', result.error);
+        }
+    });
+}
+
 // Guest login handler
 async function guestLogin() {
     const result = await Auth.guestLogin();
@@ -287,6 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupAuthTabs();
     setupLoginForm();
     setupRegisterForm();
+    setupPasswordReset();
 });
 
 // Make updateAuthUI available globally

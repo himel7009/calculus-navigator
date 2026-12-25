@@ -6,7 +6,7 @@
 const GeminiAI = {
     // API Configuration - User needs to add their API key
     apiKey: null, // Set via GeminiAI.init('YOUR_API_KEY')
-    apiUrl: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent',
+    apiUrl: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent',
 
     // System context for calculus tutoring
     systemContext: `You are a friendly and encouraging calculus tutor for high school students who are absolute beginners. 
@@ -82,10 +82,12 @@ Keep responses concise but thorough. Use emojis occasionally to keep it fun! ðŸš
                 parts: [{ text: userMessage }]
             });
 
-            const response = await fetch(`${this.apiUrl}?key=${this.apiKey}`, {
+            const response = await fetch(this.apiUrl, {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    // In a header, so the key stays out of URLs and logs
+                    'x-goog-api-key': this.apiKey
                 },
                 body: JSON.stringify({
                     contents: contents,
@@ -93,7 +95,8 @@ Keep responses concise but thorough. Use emojis occasionally to keep it fun! ðŸš
                         temperature: 0.7,
                         topK: 40,
                         topP: 0.95,
-                        maxOutputTokens: 1024
+                        // Newer models spend part of this on thinking
+                        maxOutputTokens: 4096
                     },
                     safetySettings: [
                         {
@@ -110,7 +113,11 @@ Keep responses concise but thorough. Use emojis occasionally to keep it fun! ðŸš
             }
 
             const data = await response.json();
-            const aiResponse = data.candidates[0].content.parts[0].text;
+            const parts = data.candidates?.[0]?.content?.parts || [];
+            const aiResponse = parts.filter(part => !part.thought).map(part => part.text || '').join('').trim();
+            if (!aiResponse) {
+                throw new Error('The AI returned an empty answer. Try rephrasing your question.');
+            }
 
             return {
                 success: true,
@@ -346,6 +353,9 @@ const AIChat = {
     // Format message (basic markdown)
     formatMessage(text) {
         return text
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
             .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
             .replace(/\*(.*?)\*/g, '<em>$1</em>')
             .replace(/`(.*?)`/g, '<code class="bg-white/10 px-1 rounded">$1</code>')
@@ -359,6 +369,9 @@ const AIChat = {
 
         if (!message) return;
 
+        // Keep the earlier turns: chat() adds the new message itself
+        const history = this.chatHistory.slice(-10);
+
         // Add user message
         this.addMessage('user', message);
         input.value = '';
@@ -367,7 +380,7 @@ const AIChat = {
         this.showTyping();
 
         // Get AI response
-        const response = await GeminiAI.chat(message, this.chatHistory.slice(-10));
+        const response = await GeminiAI.chat(message, history);
 
         // Remove typing indicator
         this.hideTyping();
@@ -396,6 +409,8 @@ const AIChat = {
 
         if (response.success) {
             this.addMessage('assistant', response.message);
+        } else {
+            this.addMessage('assistant', `Sorry, I encountered an error: ${response.error}`);
         }
     },
 
@@ -428,16 +443,13 @@ const AIChat = {
     // Initialize chat widget
     init() {
         // Only add chat widget if user is logged in
+        if (document.getElementById('ai-chat-widget')) return;
         if (typeof Auth !== 'undefined' && Auth.isLoggedIn()) {
             this.createChatWidget();
         }
     }
 };
 
-// Initialize AI Chat on page load
-document.addEventListener('DOMContentLoaded', () => {
-    // Delay to ensure Auth is loaded
-    setTimeout(() => {
-        AIChat.init();
-    }, 500);
-});
+// Show the chat once Firebase confirms who is signed in, however long that takes
+window.addEventListener('calcnav:auth', () => AIChat.init());
+document.addEventListener('DOMContentLoaded', () => AIChat.init());

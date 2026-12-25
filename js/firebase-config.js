@@ -23,8 +23,9 @@ const db = firebase.firestore();
 auth.onAuthStateChanged((user) => {
     if (user) {
         // User is signed in
-        console.log('User logged in:', user.uid);
         window.currentUser = user;
+
+        window.dispatchEvent(new CustomEvent('calcnav:auth', { detail: user }));
 
         // Update UI if needed
         if (typeof updateAuthUI === 'function') {
@@ -34,10 +35,12 @@ auth.onAuthStateChanged((user) => {
         // User is signed out
         console.log('User logged out');
         window.currentUser = null;
+        window.dispatchEvent(new CustomEvent('calcnav:auth', { detail: null }));
 
         // Redirect to login if on protected page
-        const protectedPages = ['dashboard.html', 'skill-tree.html', 'practice.html'];
-        const currentPage = window.location.pathname.split('/').pop();
+        // (Netlify serves /dashboard as well as /dashboard.html)
+        const protectedPages = ['dashboard', 'skill-tree', 'practice'];
+        const currentPage = window.location.pathname.split('/').pop().replace(/\.html$/, '');
 
         if (protectedPages.includes(currentPage)) {
             window.location.href = 'login.html';

@@ -250,9 +250,9 @@
                 Built with 💜 for students who dream big
             </p>
             <div class="flex gap-4 text-gray-400">
-                <a href="#" class="hover:text-white transition-colors">About</a>
-                <a href="#" class="hover:text-white transition-colors">Help</a>
-                <a href="#" class="hover:text-white transition-colors">Contact</a>
+                <a href="https://github.com/himel7009/calculus-navigator" class="hover:text-white transition-colors">About</a>
+                <a href="https://github.com/himel7009/calculus-navigator/issues" class="hover:text-white transition-colors">Report a problem</a>
+                <a href="https://himel7009.github.io/#contact" class="hover:text-white transition-colors">Contact</a>
             </div>
         </div>
     </footer>
@@ -269,7 +269,7 @@
     <script src="js/auth.js"></script>
     <script>
         // Update nav if user is logged in
-        document.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('calcnav:auth', () => {
             if (typeof Auth !== 'undefined' && Auth.isLoggedIn()) {
                 const authArea = document.getElementById('nav-auth-area');
                 if (authArea) {

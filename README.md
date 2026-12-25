@@ -2,6 +2,8 @@
 
 An adaptive, gamified learning platform designed to help high school students master calculus concepts through interactive experiences, visual learning, and AI-powered tutoring.
 
+**Live site:** https://calculus-nav.netlify.app
+
 ![Status](https://img.shields.io/badge/Status-Live-brightgreen) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black) ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black)
 
 ## ✨ Features
@@ -10,7 +12,7 @@ An adaptive, gamified learning platform designed to help high school students ma
 |---------|-------------|
 | **Command Center** | Dashboard with progress tracking, badges, and missions |
 | **Skill Tree** | Interactive roadmap: Limits → Derivatives → Integrals |
-| **Error Detective** | 24 practice problems - find the mistakes! |
+| **Error Detective** | 23 practice problems - find the mistakes! |
 | **Visual Sandbox** | Interactive function graphing with derivatives |
 | **Memory Match** | Card game matching functions with derivatives |
 | **Equation Translator** | Hover-to-learn integral notation |

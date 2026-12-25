@@ -7,6 +7,9 @@ document.addEventListener('DOMContentLoaded', () => {
     initDashboard();
 });
 
+// Redraw when saved progress arrives from the account
+window.addEventListener('calcnav:progress', initDashboard);
+
 function initDashboard() {
     const user = CalcNav.getUser();
     if (!user) {
@@ -29,7 +32,7 @@ function renderUserInfo(user) {
     const userMenu = document.getElementById('user-menu');
 
     if (userName) {
-        userName.textContent = `Navigator ${user.name}`;
+        userName.textContent = user.name === 'Navigator' ? 'Navigator' : `Navigator ${user.name}`;
     }
 
     if (welcomeMsg) {
@@ -50,14 +53,15 @@ function renderUserInfo(user) {
     if (userMenu) {
         const initial = user.name.charAt(0).toUpperCase();
         userMenu.innerHTML = `
-            <span class="text-sm text-gray-400 hidden sm:inline">${user.name}</span>
-            <div class="w-8 h-8 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center text-sm font-bold">
-                ${initial}
-            </div>
+            <span class="text-sm text-gray-400 hidden sm:inline" id="nav-user-name"></span>
+            <div class="w-8 h-8 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center text-sm font-bold" id="nav-user-avatar"></div>
             <button onclick="Auth.logout()" class="text-sm text-gray-400 hover:text-red-400 transition-colors flex items-center gap-1" title="Logout">
                 🚪 <span class="hidden sm:inline">Logout</span>
             </button>
         `;
+        // Names are typed by people, so set them as text, never as HTML
+        document.getElementById('nav-user-name').textContent = user.name;
+        document.getElementById('nav-user-avatar').textContent = initial;
     }
 }
 
@@ -221,6 +225,7 @@ function renderTopicProgress(user) {
             status.textContent = statusText;
 
             // Add color based on status
+            status.classList.remove('text-emerald-400', 'text-accent', 'text-gray-500');
             if (progress.status === 'completed') {
                 status.classList.add('text-emerald-400');
             } else if (progress.status === 'active') {
@@ -237,6 +242,9 @@ function renderStats(user) {
     const statLessons = document.getElementById('stat-lessons');
     const statScore = document.getElementById('stat-score');
     const statBadges = document.getElementById('stat-badges');
+
+    const streakCount = document.getElementById('streak-count');
+    if (streakCount) streakCount.textContent = user.dayStreak || 0;
 
     const totalLessons = Object.values(user.progress)
         .reduce((sum, p) => sum + p.lessonsCompleted.length, 0);
