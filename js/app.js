@@ -89,22 +89,31 @@ const CalcNav = {
     init() {
         let user = this.getUser();
         if (!user) {
-            user = { ...this.defaultUser };
+            // Deep copy, so progress never leaks back into the template
+            user = JSON.parse(JSON.stringify(this.defaultUser));
             this.saveUser(user);
         }
         this.trackPageVisit();
-        return user;
+        this.trackDailyStreak();
+        return this.getUser();
     },
 
     // Get user from localStorage
     getUser() {
-        const data = localStorage.getItem('calcnav_user');
-        return data ? JSON.parse(data) : null;
+        try {
+            const data = localStorage.getItem('calcnav_user');
+            return data ? JSON.parse(data) : null;
+        } catch (error) {
+            console.error('Saved progress could not be read:', error);
+            return null;
+        }
     },
 
     // Save user to localStorage
     saveUser(user) {
         localStorage.setItem('calcnav_user', JSON.stringify(user));
+        // progress-sync.js listens for this to copy progress to the account
+        window.dispatchEvent(new CustomEvent('calcnav:saved'));
     },
 
     // Update user progress for a topic
@@ -112,7 +121,7 @@ const CalcNav = {
         const user = this.getUser();
         if (!user.progress[topic]) return;
 
-        user.progress[topic].completion = Math.min(100, completion);
+        user.progress[topic].completion = Math.max(0, Math.min(100, completion));
 
         if (lessonId && !user.progress[topic].lessonsCompleted.includes(lessonId)) {
             user.progress[topic].lessonsCompleted.push(lessonId);
@@ -122,6 +131,9 @@ const CalcNav = {
         if (completion >= 100) {
             user.progress[topic].status = 'completed';
             this.unlockNextTopic(user, topic);
+        } else if (user.progress[topic].status === 'completed') {
+            // A lesson was unticked: the topic is open again
+            user.progress[topic].status = 'active';
         }
 
         this.saveUser(user);
@@ -169,6 +181,10 @@ const CalcNav = {
 
         if (isCorrect) {
             user.totalScore += 10;
+            user.currentStreak = (user.currentStreak || 0) + 1;
+            user.bestStreak = Math.max(user.bestStreak || 0, user.currentStreak);
+        } else {
+            user.currentStreak = 0;
         }
 
         this.saveUser(user);
@@ -198,6 +214,9 @@ const CalcNav = {
                 case 'errors_found':
                     earned = correctAttempts >= req.count;
                     break;
+                case 'streak':
+                    earned = (user.bestStreak || 0) >= req.count;
+                    break;
                 case 'pages_visited':
                     earned = (user.pagesVisited?.length || 0) >= req.count;
                     break;
@@ -220,17 +239,32 @@ const CalcNav = {
         const user = this.getUser();
         if (!user) return;
 
-        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        // Netlify also serves pages without .html, so count both as one page
+        const currentPage = (window.location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
 
-        if (!user.pagesVisited) {
-            user.pagesVisited = [];
-        }
+        user.pagesVisited = [...new Set((user.pagesVisited || []).map(page => page.replace(/\.html$/, '')))];
 
         if (!user.pagesVisited.includes(currentPage)) {
             user.pagesVisited.push(currentPage);
             this.saveUser(user);
             this.checkBadges(user);
         }
+    },
+
+    // Count consecutive days with a visit, for the dashboard
+    trackDailyStreak() {
+        const user = this.getUser();
+        if (!user) return;
+
+        const dayKey = date => `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+        const now = new Date();
+        const today = dayKey(now);
+        if (user.lastActiveDay === today) return;
+
+        const yesterday = dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+        user.dayStreak = user.lastActiveDay === yesterday ? (user.dayStreak || 0) + 1 : 1;
+        user.lastActiveDay = today;
+        this.saveUser(user);
     },
 
     // Increment sandbox usage counter
@@ -285,7 +319,9 @@ document.addEventListener('DOMContentLoaded', () => {
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
+        const href = this.getAttribute('href');
+        // A bare "#" is not a valid selector and would throw
+        const target = href.length > 1 ? document.getElementById(href.slice(1)) : null;
         if (target) {
             target.scrollIntoView({ behavior: 'smooth' });
         }

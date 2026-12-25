@@ -1289,3 +1289,8 @@ select:focus-visible {
     font-size: 0.75rem;
     font-weight: 600;
 }
+
+/* Practice: a step the hint has ruled out */
+.step-item.ruled-out {
+    opacity: 0.45;
+}

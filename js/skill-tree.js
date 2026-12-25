@@ -58,6 +58,9 @@ function initSkillTree() {
     renderProgressSummary(user);
 }
 
+// Redraw when saved progress arrives from the account
+window.addEventListener('calcnav:progress', initSkillTree);
+
 function renderSkillTree(user) {
     const container = document.getElementById('skill-tree');
     if (!container) return;
@@ -206,15 +209,18 @@ function toggleLessonCompletion(topicId, lessonId) {
     // Calculate new completion percentage
     const totalLessons = topicsData[topicId].lessons.length;
     const completedLessons = progress.lessonsCompleted.length;
-    const newCompletion = Math.round((completedLessons / totalLessons) * 100);
+    const lessonCompletion = Math.round((completedLessons / totalLessons) * 100);
 
-    CalcNav.updateProgress(topicId, newCompletion, lessonId);
+    // Practice also earns completion, so unticking a lesson must not erase it
+    const newCompletion = Math.max(lessonCompletion, progress.practice || 0);
+
+    CalcNav.saveUser(user);
+    CalcNav.updateProgress(topicId, newCompletion);
 
     // Re-render the tree
     const updatedUser = CalcNav.getUser();
     renderSkillTree(updatedUser);
     renderProgressSummary(updatedUser);
-    addLessonClickHandlers(updatedUser);
 }
 
 function renderProgressSummary(user) {
